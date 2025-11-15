@@ -1,0 +1,18 @@
+@code {
+    [Parameter] public EventCallback<string> OnAdd { get; set; }
+    string value = "";
+
+    async Task Add()
+    {
+        if (!string.IsNullOrWhiteSpace(value))
+        {
+            await OnAdd.InvokeAsync(value);
+            value = "";
+        }
+    }
+}
+
+<div class="add-box">
+    <input @bind="value" placeholder="Enter item..." />
+    <button @onclick="Add">Add</button>
+</div>

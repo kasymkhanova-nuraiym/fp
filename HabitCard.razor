@@ -1,0 +1,13 @@
+@inject AppState State
+
+<div class="habit-card">
+    <h4>@Habit.Name</h4>
+    <p>🔥 Streak: @Habit.Streak</p>
+    <button @onclick="() => Increase()">+1</button>
+</div>
+
+@code {
+    [Parameter] public Habit Habit { get; set; } = default!;
+
+    void Increase() => State.IncreaseStreak(Habit.Id);
+}

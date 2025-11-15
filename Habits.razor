@@ -1,0 +1,17 @@
+@page "/habits"
+@inject AppState State
+
+<h3>Habits</h3>
+
+<AddItemForm OnAdd="AddHabit" />
+
+<div class="habit-container">
+    @foreach (var h in State.Habits)
+    {
+        <HabitCard Habit="h" />
+    }
+</div>
+
+@code {
+    void AddHabit(string name) => State.AddHabit(name);
+}

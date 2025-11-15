@@ -1,0 +1,22 @@
+@inject AppState State
+
+<h3>Tasks</h3>
+
+<AddItemForm OnAdd="AddTodo" />
+
+<ul>
+    @foreach (var todo in State.Todos)
+    {
+        <li class="@GetClass(todo)">
+            <input type="checkbox" checked="@todo.IsDone" @onclick="() => Toggle(todo)" />
+            @todo.Title
+        </li>
+    }
+</ul>
+
+@code {
+    void AddTodo(string title) => State.AddTodo(title);
+    void Toggle(TodoItem todo) => State.ToggleTodo(todo.Id);
+
+    string GetClass(TodoItem t) => t.IsDone ? "done" : "";
+}
